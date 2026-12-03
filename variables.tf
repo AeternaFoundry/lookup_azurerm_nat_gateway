@@ -26,6 +26,22 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.nat_gateway_lookup : (
+        can(regex("^([a-zA-Z\\d])", v.name))
+      )
+    ])
+    error_message = "[from validate.NatGatewayName: must match ^([a-zA-Z\\d])]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.nat_gateway_lookup : (
+        can(regex("^([a-zA-Z\\d])", v.name))
+      )
+    ])
+    error_message = "[from validate.NatGatewayName: must match ^([a-zA-Z\\d])]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.nat_gateway_lookup : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -50,11 +66,19 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.nat_gateway_lookup : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.nat_gateway_lookup : (
         alltrue([for x in v.zones : length(x) > 0])
       )
     ])
     error_message = "must not be empty"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
