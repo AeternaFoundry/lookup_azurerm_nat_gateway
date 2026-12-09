@@ -7,6 +7,8 @@ Required:
 Optional:
     - public_ip_address_ids
     - public_ip_prefix_ids
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
@@ -14,6 +16,9 @@ EOT
     resource_group_name   = string
     public_ip_address_ids = optional(list(string))
     public_ip_prefix_ids  = optional(list(string))
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
